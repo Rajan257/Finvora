@@ -18,7 +18,6 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/finovara';
 
-// CORS configuration supporting credentials for Better Auth cookies & sessions
 const allowedOrigins = [
   'http://localhost:3055',
   'http://127.0.0.1:3055',
@@ -36,15 +35,11 @@ app.use(cors({
   credentials: true
 }));
 
-// 1. Mount Better Auth handler BEFORE body parsers!
-// Better Auth reads raw request stream; body-parsing before this causes requests to hang.
 app.all('/api/auth/*', toNodeHandler(auth));
 
-// 2. Standard body parsers for enquiry APIs & general requests
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Persistent fallback storage path for client enquiries
 const dataDir = path.join(__dirname, 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
@@ -54,10 +49,8 @@ if (!fs.existsSync(enquiriesFilePath)) {
   fs.writeFileSync(enquiriesFilePath, JSON.stringify([], null, 2));
 }
 
-// Track Mongoose DB status
 let isMongoConnected = false;
 
-// Attempt Mongoose Connection for Enquiry model
 mongoose.connect(MONGODB_URI, {
   serverSelectionTimeoutMS: 2500
 }).then(() => {
@@ -69,14 +62,12 @@ mongoose.connect(MONGODB_URI, {
   console.log('🔄 Automatic fallback active: Saving enquiries persistently to server/data/enquiries.json');
 });
 
-// Helper to generate reference ID
 function generateReferenceId() {
   const timestamp = Date.now().toString(36).toUpperCase();
   const random = Math.floor(1000 + Math.random() * 9000);
   return `FNV-${timestamp}-${random}`;
 }
 
-// Helper for file-based fallback
 function readFallbackEnquiries() {
   try {
     const raw = fs.readFileSync(enquiriesFilePath, 'utf8');
@@ -93,7 +84,6 @@ function saveFallbackEnquiry(enquiry) {
   return enquiry;
 }
 
-// Auth config / provider status endpoint
 app.get('/api/auth-status', (req, res) => {
   res.json({
     engine: 'better-auth',
@@ -104,7 +94,6 @@ app.get('/api/auth-status', (req, res) => {
   });
 });
 
-// API Health Check
 app.get('/api/health', async (req, res) => {
   let count = 0;
   if (isMongoConnected) {
@@ -129,7 +118,6 @@ app.get('/api/health', async (req, res) => {
   });
 });
 
-// Service Catalog Route (Reflecting client document)
 app.get('/api/services', (req, res) => {
   res.json({
     title: '01 / SERVICES — Complete support across your business journey.',
@@ -186,7 +174,6 @@ app.get('/api/services', (req, res) => {
   });
 });
 
-// Packages Catalog Route (Reflecting client document starting prices)
 app.get('/api/packages', (req, res) => {
   res.json({
     title: '02 / PACKAGES & DELIVERY — Plans that fit your needs.',
@@ -238,7 +225,6 @@ app.get('/api/packages', (req, res) => {
   });
 });
 
-// Submit Enquiry
 app.post('/api/enquiries', async (req, res) => {
   try {
     const {
@@ -248,10 +234,11 @@ app.post('/api/enquiries', async (req, res) => {
       businessType,
       serviceRequired,
       requirementDetails,
-      selectedPackage
+      selectedPackage,
+      formType,
+      serviceFormData
     } = req.body;
 
-    // Strict validation
     if (!fullName || !phone || !email || !businessType || !serviceRequired || !requirementDetails) {
       return res.status(400).json({
         success: false,
@@ -276,7 +263,6 @@ app.post('/api/enquiries', async (req, res) => {
 
     const referenceId = generateReferenceId();
 
-    // Check if submitting user is authenticated via Better Auth
     let authenticatedUser = null;
     try {
       const session = await auth.api.getSession({ headers: req.headers });
@@ -284,7 +270,7 @@ app.post('/api/enquiries', async (req, res) => {
         authenticatedUser = session.user;
       }
     } catch {
-      // Unauthenticated visitor enquiry
+
     }
 
     const enquiryData = {
@@ -296,6 +282,8 @@ app.post('/api/enquiries', async (req, res) => {
       serviceRequired: serviceRequired.trim(),
       requirementDetails: requirementDetails.trim(),
       selectedPackage: selectedPackage || 'General Advisory',
+      formType: formType || 'general',
+      serviceFormData: serviceFormData || null,
       userId: authenticatedUser?.id || null,
       isClientAccount: Boolean(authenticatedUser),
       status: 'New',
@@ -338,7 +326,6 @@ app.post('/api/enquiries', async (req, res) => {
   }
 });
 
-// Get Enquiries (For client verification and lead review)
 app.get('/api/enquiries', async (req, res) => {
   try {
     let enquiries = [];
@@ -361,7 +348,6 @@ app.get('/api/enquiries', async (req, res) => {
   }
 });
 
-// Serve static frontend files from client/dist if available
 const clientDistPath = path.join(__dirname, '../client/dist');
 if (fs.existsSync(clientDistPath)) {
   app.use(express.static(clientDistPath));
@@ -373,7 +359,6 @@ if (fs.existsSync(clientDistPath)) {
   });
 }
 
-// Start Server
 app.listen(PORT, () => {
   console.log(`🚀 FINOVARA Advisory API Server running on port ${PORT}`);
   console.log(`🌐 Base URL: http://localhost:${PORT}`);

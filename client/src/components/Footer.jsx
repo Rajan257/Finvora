@@ -8,8 +8,7 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
 
   return (
     <footer className="site-footer">
-      
-      {/* Top Advisory Strip */}
+
       <div className="footer-top-strip">
         <div className="container footer-strip-content">
           <div className="strip-branding">
@@ -18,9 +17,9 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
           </div>
           <div className="strip-contact-meta">
             <span>Noida · Delhi NCR · Remote Support Across India</span>
-            <button 
-              type="button" 
-              onClick={scrollToTop} 
+            <button
+              type="button"
+              onClick={scrollToTop}
               className="btn-scroll-top"
               aria-label="Scroll back to top"
             >
@@ -31,11 +30,9 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
         </div>
       </div>
 
-      {/* Main Footer Body */}
       <div className="container footer-main-content">
         <div className="footer-grid">
-          
-          {/* Column 1: Brand & Positioning */}
+
           <div className="footer-col footer-col-brand">
             <div className="footer-logo">
               <div className="footer-logo-icon">
@@ -48,13 +45,12 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
             </div>
 
             <p className="footer-bio">
-              From everyday bookkeeping to tax compliance, business registrations and financial reporting, 
+              From everyday bookkeeping to tax compliance, business registrations and financial reporting,
               FINOVARA helps individuals and businesses stay organised, informed and ready for what comes next.
             </p>
 
           </div>
 
-          {/* Column 2: Coordinated Service Desk */}
           <div className="footer-col flex-col gap-3">
             <h4 className="footer-heading">Service Desk Pillars</h4>
             <ul className="footer-links-list">
@@ -86,7 +82,6 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
             </ul>
           </div>
 
-          {/* Column 3: Fixed Packages Recap */}
           <div className="footer-col flex-col gap-3">
             <h4 className="footer-heading">Advisory Packages</h4>
             <ul className="footer-packages-list">
@@ -121,7 +116,6 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
             <span className="indicative-note">*Indicative starting prices.</span>
           </div>
 
-          {/* Column 4: Operational Governance & Launch Verification */}
           <div className="footer-col flex-col gap-3">
             <h4 className="footer-heading">Operating Governance</h4>
             <ul className="footer-links-list">
@@ -133,9 +127,9 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
             </ul>
 
             <div className="admin-quick-link-box mt-3">
-              <button 
-                type="button" 
-                onClick={onOpenAdmin} 
+              <button
+                type="button"
+                onClick={onOpenAdmin}
                 className="btn-admin-drawer"
               >
                 <span className="pt-3">Desk Enquiries</span>
@@ -145,38 +139,36 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
 
         </div>
 
-        {/* Professional Scope Note Bar */}
         <div className="footer-scope-note-bar">
           <p>
             <strong>Professional Scope Note:</strong> Certificates, audits, attestations and reserved professional functions are issued or performed only by appropriately qualified and authorised professionals where required. Fees and acceptance depend on eligibility, verification and the recipient's prescribed format.
           </p>
         </div>
 
-        {/* Bottom Legal & Copyright Bar */}
         <div className="footer-bottom-bar">
           <div className="copyright-text">
             © 2026 FINOVARA – Finance &amp; Business Advisory. All rights reserved.
           </div>
 
           <div className="legal-links-row">
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={() => onOpenLegal('privacy')}
               className="legal-btn"
             >
               Privacy Policy
             </button>
             <span className="sep">•</span>
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={() => onOpenLegal('terms')}
               className="legal-btn"
             >
               Terms of Service
             </button>
             <span className="sep">•</span>
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={() => onOpenLegal('disclaimer')}
               className="legal-btn"
             >

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { 
-  Check, 
-  Sparkles, 
+import {
+  Check,
+  Sparkles,
   ChevronDown,
   Calculator
 } from 'lucide-react';
@@ -66,25 +66,23 @@ export default function Packages({ onSelectPackage }) {
   return (
     <section id="packages" className="section packages-section">
       <div className="container">
-        
-        {/* Section Header */}
+
         <div className="section-head-block text-center">
           <span className="section-tag">02 / PACKAGES & DELIVERY</span>
           <h2 className="section-heading">Plans that fit your needs.</h2>
           <p className="section-lead mx-auto">
-            Indicative starting prices; final fees depend on transaction volume, entity type, 
+            Indicative starting prices; final fees depend on transaction volume, entity type,
             registrations, payroll headcount, complexity and agreed deliverables.
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
         <div className="grid-3 pricing-cards-grid">
           {packages.map((pkg) => (
-            <div 
-              key={pkg.id} 
+            <div
+              key={pkg.id}
               className={`pricing-card ${pkg.recommended ? 'pricing-card-featured' : ''}`}
             >
-              {/* Badge */}
+
               {pkg.recommended ? (
                 <div className="featured-top-banner">
                   <Sparkles size={14} />
@@ -96,7 +94,7 @@ export default function Packages({ onSelectPackage }) {
 
               <div className="pricing-card-header">
                 <h3 className="plan-name">{pkg.name}</h3>
-                
+
                 <div className="plan-price-block">
                   <div className="price-display">
                     <span className="price-num">{pkg.price}</span>
@@ -107,7 +105,6 @@ export default function Packages({ onSelectPackage }) {
                 <p className="plan-tagline">{pkg.tagline}</p>
               </div>
 
-              {/* Inclusions Feature List */}
               <div className="plan-features-block">
                 <div className="features-list-title">What is included:</div>
                 <ul className="features-list">
@@ -122,15 +119,13 @@ export default function Packages({ onSelectPackage }) {
                 </ul>
               </div>
 
-              {/* Best for */}
               <div className="plan-suitability">
                 <span className="suitability-label">Target Fit:</span>
                 <span className="suitability-val">{pkg.suitableFor}</span>
               </div>
 
-              {/* Action Button */}
               <div className="pricing-card-footer">
-                <button 
+                <button
                   type="button"
                   onClick={() => onSelectPackage(pkg.name, pkg.price)}
                   className={`btn btn-block ${pkg.recommended ? 'btn-lime' : 'btn-outline-dark'}`}
@@ -144,7 +139,6 @@ export default function Packages({ onSelectPackage }) {
           ))}
         </div>
 
-        {/* Interactive Scope & Pricing Transparency Accordion */}
         <div className="scope-estimator-wrapper">
           <div className="estimator-toggle-bar">
             <div className="estimator-toggle-left">
@@ -156,8 +150,8 @@ export default function Packages({ onSelectPackage }) {
                 </p>
               </div>
             </div>
-            <button 
-              type="button" 
+            <button
+              type="button"
               className="btn btn-outline-dark btn-sm"
               onClick={() => setShowEstimator(!showEstimator)}
             >
@@ -169,7 +163,7 @@ export default function Packages({ onSelectPackage }) {
           {showEstimator && (
             <div className="estimator-content animate-fade-in">
               <div className="grid-3 estimator-factors-grid">
-                
+
                 <div className="factor-card">
                   <div className="factor-title">1. Transaction Volume</div>
                   <p className="factor-desc">

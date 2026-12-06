@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Menu, 
-  X, 
-  Inbox, 
+import {
+  Menu,
+  X,
+  Inbox,
   ChevronDown,
   ChevronRight,
   User,
@@ -10,13 +10,13 @@ import {
   Sparkles
 } from 'lucide-react';
 
-export default function Navbar({ 
-  onOpenEnquiry, 
-  onOpenAdmin, 
+export default function Navbar({
+  onOpenEnquiry,
+  onOpenAdmin,
   enquiryCount = 0,
   onOpenAuth,
   session,
-  onSignOut 
+  onSignOut
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -124,6 +124,10 @@ export default function Navbar({
     { label: 'Clients', href: '#customers' },
     { label: 'How It Works', href: '#process' },
     { label: 'Controls', href: '#controls' },
+    { label: 'EPFO & ESIC', href: '#epfo-esic' },
+    { label: 'DSC Token', href: '#dsc-token' },
+    { label: 'GST Calculator', href: '#gst-calculator' },
+    { label: 'Tax Calculator', href: '#income-tax-calculator' },
     { label: 'Certificates', href: '#certificates' },
     { label: 'FAQs', href: '#faqs' },
   ];
@@ -143,7 +147,7 @@ export default function Navbar({
 
   return (
     <>
-      {/* Top Advisory Bar */}
+
       <div className="top-banner">
         <div className="container top-banner-content">
           <div className="banner-service-text">
@@ -161,11 +165,9 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Main Navigation Header */}
       <header className={`site-header ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container header-content">
-          
-          {/* Logo */}
+
           <a href="#" className="brand-logo" aria-label="FINOVARA Home">
             <div className="logo-icon-box">
               <span className="logo-char">F</span>
@@ -176,11 +178,10 @@ export default function Navbar({
             </div>
           </a>
 
-          {/* Desktop Navigation */}
           <nav className="desktop-nav" aria-label="Main Navigation">
             {primaryLinks.map((link) => (
-              <a 
-                key={link.href} 
+              <a
+                key={link.href}
                 href={link.href}
                 className="nav-item"
               >
@@ -227,9 +228,8 @@ export default function Navbar({
             </div>
           </nav>
 
-          {/* Header Action Buttons */}
           <div className="header-actions">
-            <button 
+            <button
               ref={mobileToggleRef}
               type="button"
               onClick={onOpenAdmin}
@@ -241,7 +241,6 @@ export default function Navbar({
               {enquiryCount > 0 && <span className="lead-count-badge">{enquiryCount}</span>}
             </button>
 
-            {/* Authentication Button or User Profile Dropdown */}
             {session?.user ? (
               <div ref={userDropdownRef} className="user-nav-dropdown-wrap">
                 <button
@@ -325,8 +324,7 @@ export default function Navbar({
               </button>
             )}
 
-            {/* Book Consultation Button */}
-            <button 
+            <button
               type="button"
               onClick={() => onOpenEnquiry()}
               className="btn btn-lime btn-sm"
@@ -335,8 +333,7 @@ export default function Navbar({
               <span>BOOK A CONSULTATION</span>
             </button>
 
-            {/* Mobile Hamburger Button */}
-            <button 
+            <button
               type="button"
               className="mobile-toggle"
               onClick={() => {
@@ -353,13 +350,12 @@ export default function Navbar({
 
         </div>
 
-        {/* Mobile Slide-down Menu */}
         {mobileMenuOpen && (
           <nav id="mobile-navigation" className="mobile-menu-drawer animate-fade-in" aria-label="Mobile navigation">
             <div className="mobile-links-list">
               {primaryLinks.map((link) => (
-                <a 
-                  key={link.href} 
+                <a
+                  key={link.href}
                   href={link.href}
                   className="mobile-nav-link"
                   onClick={closeMobileMenu}
@@ -438,8 +434,8 @@ export default function Navbar({
                 </button>
               )}
 
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="btn btn-lime btn-block"
                 onClick={() => {
                   closeMobileMenu();
@@ -448,7 +444,7 @@ export default function Navbar({
               >
                 ■ BOOK A CONSULTATION
               </button>
-              <button 
+              <button
                 type="button"
                 className="btn btn-outline-white btn-block"
                 onClick={() => {

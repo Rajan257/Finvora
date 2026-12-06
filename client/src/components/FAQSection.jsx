@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { 
-  Plus, 
-  Minus, 
-  MessageSquare, 
+import {
+  Plus,
+  Minus,
+  MessageSquare,
   ArrowRight
 } from 'lucide-react';
 
@@ -39,8 +39,7 @@ export default function FAQSection({ onOpenEnquiry }) {
   return (
     <section id="faqs" className="section section-white faqs-section">
       <div className="container container-narrow">
-        
-        {/* Section Header */}
+
         <div className="section-head-block text-center">
           <span className="section-tag">FREQUENTLY ASKED QUESTIONS</span>
           <h2 className="section-heading">Everything you need to know about working with FINOVARA.</h2>
@@ -49,17 +48,16 @@ export default function FAQSection({ onOpenEnquiry }) {
           </p>
         </div>
 
-        {/* FAQs Accordion */}
         <div className="faqs-accordion">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className={`faq-item ${isOpen ? 'faq-item-open' : ''}`}
               >
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="faq-question-btn"
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
@@ -81,7 +79,6 @@ export default function FAQSection({ onOpenEnquiry }) {
           })}
         </div>
 
-        {/* Need More Assistance Banner */}
         <div className="faq-support-box">
           <div className="support-box-left">
             <MessageSquare size={22} className="support-icon" />
@@ -90,8 +87,8 @@ export default function FAQSection({ onOpenEnquiry }) {
               <p className="support-desc">Our advisory team is ready to analyze your exact business structure.</p>
             </div>
           </div>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={() => onOpenEnquiry({ serviceRequired: 'General Advisory Inquiry' })}
             className="btn btn-forest btn-sm"
           >

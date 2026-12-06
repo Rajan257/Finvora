@@ -26,13 +26,12 @@ const BETTER_AUTH_URL = process.env.BETTER_AUTH_URL || 'http://localhost:5000';
 const googleClientId = process.env.GOOGLE_CLIENT_ID || '';
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET || '';
 export const isGoogleConfigured = Boolean(
-  googleClientId && 
-  googleClientSecret && 
-  !googleClientId.includes('your_') && 
+  googleClientId &&
+  googleClientSecret &&
+  !googleClientId.includes('your_') &&
   !googleClientId.includes('dummy')
 );
 
-// Determine database adapter
 let databaseConfig;
 let authDbDriver = 'SQLite (Local)';
 
@@ -49,7 +48,6 @@ try {
   databaseConfig = sqliteDb;
 }
 
-// Build socialProviders
 const socialProviders = {};
 if (googleClientId && googleClientSecret) {
   socialProviders.google = {
@@ -57,7 +55,7 @@ if (googleClientId && googleClientSecret) {
     clientSecret: googleClientSecret
   };
 } else {
-  // Provide dummy credentials so Better Auth router recognizes the provider without throwing at boot
+
   socialProviders.google = {
     clientId: 'google-client-id-pending-config',
     clientSecret: 'google-client-secret-pending-config'
@@ -83,7 +81,6 @@ export const auth = betterAuth({
   socialProviders
 });
 
-// Run migrations if using SQLite
 if (authDbDriver.startsWith('SQLite')) {
   try {
     const { runMigrations } = await getMigrations(auth.options);
@@ -95,4 +92,3 @@ if (authDbDriver.startsWith('SQLite')) {
 }
 
 export { authDbDriver };
-

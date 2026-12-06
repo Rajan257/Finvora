@@ -122,9 +122,9 @@ export default function LegalModal({ isOpen, mode = 'privacy', onClose }) {
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div 
+      <div
         ref={dialogRef}
-        className="modal-container legal-modal-container animate-fade-in" 
+        className="modal-container legal-modal-container animate-fade-in"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -141,9 +141,9 @@ export default function LegalModal({ isOpen, mode = 'privacy', onClose }) {
               <p className="modal-subtitle">{current.subtitle}</p>
             </div>
           </div>
-          <button 
-            type="button" 
-            onClick={onClose} 
+          <button
+            type="button"
+            onClick={onClose}
             className="btn-close-modal"
             aria-label="Close dialog"
             data-dialog-autofocus

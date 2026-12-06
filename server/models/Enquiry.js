@@ -55,6 +55,15 @@ const EnquirySchema = new mongoose.Schema({
     trim: true,
     default: 'Custom Advisory'
   },
+  formType: {
+    type: String,
+    trim: true,
+    default: 'general'
+  },
+  serviceFormData: {
+    type: mongoose.Schema.Types.Mixed,
+    default: null
+  },
   userId: {
     type: String,
     default: null

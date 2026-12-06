@@ -1,8 +1,8 @@
 import React from 'react';
-import { 
-  FileSpreadsheet, 
-  Users2, 
-  ShieldCheck, 
+import {
+  FileSpreadsheet,
+  Users2,
+  ShieldCheck,
   ArrowRight
 } from 'lucide-react';
 
@@ -30,8 +30,7 @@ export default function Certificates({ onOpenEnquiry }) {
   return (
     <section id="certificates" className="section certificates-section">
       <div className="container">
-        
-        {/* Section Header */}
+
         <div className="section-head-block">
           <span className="section-tag">CERTIFICATES & DOCUMENTATION</span>
           <h2 className="section-heading">Prepare the numbers. Coordinate the right professional.</h2>
@@ -40,10 +39,8 @@ export default function Certificates({ onOpenEnquiry }) {
           </p>
         </div>
 
-        {/* Two Pillars Grid */}
         <div className="grid-2 certificates-grid">
-          
-          {/* Pillar 1: Financial Documentation */}
+
           <div className="cert-column-card">
             <div className="cert-col-header">
               <div className="cert-col-icon">
@@ -69,8 +66,8 @@ export default function Certificates({ onOpenEnquiry }) {
             </ul>
 
             <div className="cert-col-action">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => onOpenEnquiry({ serviceRequired: 'Financial Documentation & CMA Loan Pack' })}
                 className="btn btn-outline-dark btn-sm btn-block"
               >
@@ -80,7 +77,6 @@ export default function Certificates({ onOpenEnquiry }) {
             </div>
           </div>
 
-          {/* Pillar 2: Professional Partner Coordination */}
           <div className="cert-column-card cert-column-partner">
             <div className="cert-col-header">
               <div className="cert-col-icon cert-partner-icon">
@@ -106,8 +102,8 @@ export default function Certificates({ onOpenEnquiry }) {
             </ul>
 
             <div className="cert-col-action">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 onClick={() => onOpenEnquiry({ serviceRequired: 'Professional Partner Coordination & Attestation' })}
                 className="btn btn-forest btn-sm btn-block"
               >
@@ -119,7 +115,6 @@ export default function Certificates({ onOpenEnquiry }) {
 
         </div>
 
-        {/* Client Scope Limitation Note (Page 5 highlighted compliance card) */}
         <div className="professional-scope-callout">
           <div className="scope-callout-header">
             <ShieldCheck size={20} className="scope-alert-icon" />

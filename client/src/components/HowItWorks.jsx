@@ -1,8 +1,8 @@
 import React from 'react';
-import { 
-  Compass, 
-  FileCheck, 
-  GitMerge, 
+import {
+  Compass,
+  FileCheck,
+  GitMerge,
   CheckCircle2
 } from 'lucide-react';
 
@@ -45,8 +45,7 @@ export default function HowItWorks({ onOpenEnquiry }) {
   return (
     <section id="process" className="section section-dark how-it-works-section">
       <div className="container">
-        
-        {/* Section Header */}
+
         <div className="section-head-block text-center">
           <span className="section-tag">HOW IT WORKS</span>
           <h2 className="section-heading">A disciplined four-stage working method.</h2>
@@ -55,13 +54,12 @@ export default function HowItWorks({ onOpenEnquiry }) {
           </p>
         </div>
 
-        {/* 4 Steps Horizontal Flow Grid */}
         <div className="grid-4 process-flow-grid">
           {steps.map((step) => {
             const Icon = step.icon;
             return (
               <div key={step.num} className="process-card">
-                
+
                 <div className="process-card-top">
                   <div className="process-step-indicator">
                     <span className="step-number">{step.num}</span>
@@ -86,13 +84,12 @@ export default function HowItWorks({ onOpenEnquiry }) {
           })}
         </div>
 
-        {/* Process CTA Footer */}
         <div className="process-cta-banner">
           <div className="process-cta-text">
             <h4>Ready to start Stage 01?</h4>
             <p>Share your requirement to receive our preliminary document checklist and scope draft.</p>
           </div>
-          <button 
+          <button
             type="button"
             onClick={() => onOpenEnquiry({ serviceRequired: 'Stage 01: Initial Understand Consultation' })}
             className="btn btn-lime"

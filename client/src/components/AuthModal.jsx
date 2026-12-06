@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  Mail, 
-  Lock, 
-  User, 
-  CheckCircle, 
-  AlertCircle, 
-  ShieldCheck, 
+import {
+  X,
+  Mail,
+  Lock,
+  User,
+  CheckCircle,
+  AlertCircle,
+  ShieldCheck,
   ArrowRight,
   Sparkles,
   Eye,
@@ -15,13 +15,13 @@ import {
 import useDialog from '../useDialog';
 import { authClient } from '../lib/auth-client';
 
-export default function AuthModal({ 
-  isOpen, 
-  initialMode = 'signin', 
+export default function AuthModal({
+  isOpen,
+  initialMode = 'signin',
   onClose,
-  onAuthSuccess 
+  onAuthSuccess
 }) {
-  const [mode, setMode] = useState(initialMode); // 'signin' | 'signup'
+  const [mode, setMode] = useState(initialMode);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,7 +39,6 @@ export default function AuthModal({
     setSuccessMsg('');
   }, [initialMode, isOpen]);
 
-  // Fetch whether Google OAuth has been configured with real keys on the backend
   useEffect(() => {
     if (isOpen && !googleStatus.checked) {
       fetch('/api/auth-status')
@@ -67,7 +66,6 @@ export default function AuthModal({
 
   if (!isOpen) return null;
 
-  // Handle Email & Password Sign Up (Without email verification)
   const handleSignUp = async (e) => {
     e.preventDefault();
     setErrorMsg('');
@@ -118,7 +116,6 @@ export default function AuthModal({
     }
   };
 
-  // Handle Email & Password Sign In
   const handleSignIn = async (e) => {
     e.preventDefault();
     setErrorMsg('');
@@ -160,7 +157,6 @@ export default function AuthModal({
     }
   };
 
-  // Handle Google OAuth Sign In
   const handleGoogleSignIn = async () => {
     setErrorMsg('');
     setSuccessMsg('');
@@ -196,7 +192,7 @@ export default function AuthModal({
 
   return (
     <div className="modal-backdrop" onClick={handleClose}>
-      <div 
+      <div
         ref={dialogRef}
         className="modal-container auth-modal-container animate-fade-in"
         onClick={(e) => e.stopPropagation()}
@@ -205,7 +201,7 @@ export default function AuthModal({
         aria-labelledby="auth-modal-title"
         tabIndex={-1}
       >
-        {/* Modal Header */}
+
         <div className="modal-header auth-modal-header">
           <div className="modal-title-row">
             <div className="auth-brand-badge">
@@ -216,14 +212,14 @@ export default function AuthModal({
                 {mode === 'signin' ? 'Sign In to FINOVARA' : 'Create Your FINOVARA Account'}
               </h3>
               <p className="modal-subtitle">
-                {mode === 'signin' 
-                  ? 'Access your advisory records, enquiries and engagement dashboard.' 
+                {mode === 'signin'
+                  ? 'Access your advisory records, enquiries and engagement dashboard.'
                   : 'Start your finance advisory journey with instant access.'}
               </p>
             </div>
           </div>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={handleClose}
             className="btn-close-modal"
             aria-label="Close dialog"
@@ -233,7 +229,6 @@ export default function AuthModal({
           </button>
         </div>
 
-        {/* Tab Switcher */}
         <div className="auth-tab-bar">
           <button
             type="button"
@@ -257,10 +252,8 @@ export default function AuthModal({
           </button>
         </div>
 
-        {/* Modal Body */}
         <div className="modal-body auth-modal-body">
 
-          {/* Social Sign In (Google) */}
           <div className="auth-social-block">
             <button
               type="button"
@@ -288,14 +281,12 @@ export default function AuthModal({
             )}
           </div>
 
-          {/* Divider */}
           <div className="auth-divider">
             <span className="divider-line"></span>
             <span className="divider-label">or with email & password</span>
             <span className="divider-line"></span>
           </div>
 
-          {/* Feedback Messages */}
           {errorMsg && (
             <div className="auth-alert auth-alert-error animate-fade-in" role="alert">
               <AlertCircle size={18} className="alert-icon" />
@@ -310,9 +301,8 @@ export default function AuthModal({
             </div>
           )}
 
-          {/* Form */}
           <form onSubmit={mode === 'signin' ? handleSignIn : handleSignUp} className="auth-form">
-            
+
             {mode === 'signup' && (
               <div className="form-group">
                 <label className="form-label" htmlFor="auth-name">
@@ -439,7 +429,6 @@ export default function AuthModal({
 
           </form>
 
-          {/* Footer toggle */}
           <div className="auth-modal-footer-switch">
             {mode === 'signin' ? (
               <p>

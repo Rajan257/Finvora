@@ -1,10 +1,10 @@
 import React from 'react';
-import { 
-  FileCheck2, 
-  ListTodo, 
-  CalendarClock, 
-  UserCheck, 
-  Receipt, 
+import {
+  FileCheck2,
+  ListTodo,
+  CalendarClock,
+  UserCheck,
+  Receipt,
   LineChart,
   ShieldCheck,
   CheckCircle2
@@ -71,8 +71,7 @@ export default function OperatingControls() {
   return (
     <section id="controls" className="section section-white operating-controls-section">
       <div className="container">
-        
-        {/* Section Header */}
+
         <div className="section-head-block">
           <div className="controls-header-badge">
             <ShieldCheck size={18} className="shield-icon" />
@@ -80,18 +79,17 @@ export default function OperatingControls() {
           </div>
           <h2 className="section-heading">Operational governance built for precision.</h2>
           <p className="section-lead">
-            We operate with the rigorous internal quality controls expected of a tier-one advisory firm. 
+            We operate with the rigorous internal quality controls expected of a tier-one advisory firm.
             These six non-negotiable standards safeguard compliance, eliminate surprises, and maintain accountability across every account.
           </p>
         </div>
 
-        {/* 6 Controls Grid */}
         <div className="grid-3 controls-grid">
           {controls.map((control) => {
             const Icon = control.icon;
             return (
               <div key={control.id} className="control-card">
-                
+
                 <div className="control-card-header">
                   <div className="control-icon-circle">
                     <Icon size={20} />
@@ -100,7 +98,7 @@ export default function OperatingControls() {
                 </div>
 
                 <h3 className="control-title">{control.title}</h3>
-                
+
                 <div className="control-summary-pill">
                   <CheckCircle2 size={13} className="check-mini" />
                   <span>{control.summary}</span>
@@ -117,7 +115,6 @@ export default function OperatingControls() {
           })}
         </div>
 
-        {/* Advisory Quality Callout */}
         <div className="callout-box callout-forest mt-8">
           <div className="governance-banner">
             <div>

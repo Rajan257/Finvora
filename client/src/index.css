@@ -1,21 +1,11 @@
-/* ==========================================================================
-   FINOVARA – FINANCE & BUSINESS ADVISORY
-   Official Design System & Typography
-   Brand Palette:
-     Forest Green: #123D2B
-     Profit Lime:  #B8E04A
-     Clean White:  #F5F8F3
-     Deep Green:   #10271D
-   ========================================================================== */
 
 :root {
-  /* Brand Core Colors */
+
   --color-forest-green: #123D2B;
   --color-profit-lime: #B8E04A;
   --color-clean-white: #F5F8F3;
   --color-deep-green: #10271D;
 
-  /* UI Palette & Shades */
   --color-surface-white: #FFFFFF;
   --color-forest-dark: #0D2419;
   --color-forest-light: #1A543C;
@@ -24,29 +14,24 @@
   --color-lime-hover: #c5ea5d;
   --color-lime-dark: #8cb829;
 
-  /* Neutral Text & Tones */
   --text-primary: #10271D;
   --text-muted: #4B6356;
   --text-subtle: #738C80;
   --text-inverse: #F5F8F3;
   --text-inverse-muted: #A3C2B3;
 
-  /* Borders & Surfaces */
   --border-light: rgba(18, 61, 43, 0.12);
   --border-card: rgba(18, 61, 43, 0.1);
   --border-dark: rgba(245, 248, 243, 0.14);
 
-  /* Shadows */
   --shadow-sm: 0 2px 4px rgba(16, 39, 29, 0.04);
   --shadow-md: 0 6px 18px rgba(16, 39, 29, 0.07);
   --shadow-lg: 0 16px 36px rgba(16, 39, 29, 0.1);
   --shadow-floating: 0 24px 48px -12px rgba(18, 61, 43, 0.22);
 
-  /* Typography */
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Space Grotesk', ui-monospace, monospace;
 
-  /* Transitions */
   --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -88,7 +73,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Typography styles */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-main);
   font-weight: 700;
@@ -159,7 +143,6 @@ input, select, textarea {
   font-family: var(--font-main);
 }
 
-/* Container */
 .container {
   width: 100%;
   max-width: 1240px;
@@ -177,7 +160,6 @@ input, select, textarea {
   padding: 0 24px;
 }
 
-/* Sections common */
 .section {
   padding: 96px 0;
   position: relative;
@@ -207,7 +189,6 @@ input, select, textarea {
   background-color: var(--color-clean-white);
 }
 
-/* Section Header standard */
 .section-tag {
   display: inline-flex;
   align-items: center;
@@ -248,7 +229,6 @@ input, select, textarea {
   color: var(--text-inverse-muted);
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -321,7 +301,6 @@ input, select, textarea {
   width: 100%;
 }
 
-/* Utility Badges */
 .badge-pill {
   display: inline-flex;
   align-items: center;
@@ -349,7 +328,6 @@ input, select, textarea {
   border: 1px solid rgba(245, 248, 243, 0.2);
 }
 
-/* Notice / Callout Boxes */
 .callout-box {
   padding: 24px;
   border-radius: 8px;
@@ -363,7 +341,6 @@ input, select, textarea {
   background-color: rgba(18, 61, 43, 0.04);
 }
 
-/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -373,7 +350,6 @@ input, select, textarea {
   animation: fadeIn 0.45s ease-out forwards;
 }
 
-/* Responsive Grid Helpers */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

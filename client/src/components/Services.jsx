@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  Receipt, 
-  Building, 
-  TrendingUp, 
-  ArrowRight, 
+import {
+  BookOpen,
+  Receipt,
+  Building,
+  TrendingUp,
+  ArrowRight,
   Search
 } from 'lucide-react';
 
@@ -21,19 +21,19 @@ export default function Services({ onSelectService }) {
       icon: BookOpen,
       services: [
         {
-          name: 'Accounting & bookkeeping',
+          name: 'Accounting & Bookkeeping',
           description: 'Day-to-day transaction recording, journal vouchers, and ledger maintenance.'
         },
         {
-          name: 'Bank, ledger & payment gateway reconciliation',
+          name: 'Bank, Ledger & Payment Gateway Reconciliation',
           description: 'Comprehensive 2-way and 3-way reconciliations for banks, gateways, and vendor accounts.'
         },
         {
-          name: 'Monthly closing & financial statements',
+          name: 'Monthly Closing & Financial Statements',
           description: 'Period-end closes, balance sheets, profit & loss statements, and cash position summaries.'
         },
         {
-          name: 'Individual, freelancer & proprietor accounts',
+          name: 'Individual, Freelancer & Proprietor Accounts',
           description: 'Clean personal and business account segregation with organized books of accounts.'
         }
       ]
@@ -46,19 +46,23 @@ export default function Services({ onSelectService }) {
       icon: Receipt,
       services: [
         {
-          name: 'GST registration & return support',
-          description: 'Timely GSTR-1, GSTR-3B filings, annual returns, and state registration assistance.'
+          name: 'GST Registration',
+          description: 'New GSTIN registration, state-wise amendments, and constitution-specific documentation.'
         },
         {
-          name: 'Input tax credit reconciliation',
+          name: 'GST Return Filing',
+          description: 'Timely GSTR-1, GSTR-3B, QRMP, and annual return filings with compliance tracking.'
+        },
+        {
+          name: 'Input Tax Credit (ITC) Reconciliation',
           description: 'Maximising ITC claims by cross-matching 2B/2A ledgers against purchase registers.'
         },
         {
-          name: 'TDS support & tax compliance tracking',
+          name: 'TDS Support & Tax Compliance Tracking',
           description: 'TDS calculations, challan generation, quarterly 24Q/26Q returns, and Form 16 issuance.'
         },
         {
-          name: 'Income-tax return preparation',
+          name: 'Income Tax Return Preparation (ITR)',
           description: 'Accurate ITR filing for salaried, business, freelancers, and corporate entities.'
         }
       ]
@@ -71,27 +75,43 @@ export default function Services({ onSelectService }) {
       icon: Building,
       services: [
         {
-          name: 'Company, LLP & MCA/ROC compliance',
+          name: 'Company & LLP Registration',
+          description: 'Private Limited Company, LLP, OPC incorporation including MOA/AOA, name approval and ROC filings.'
+        },
+        {
+          name: 'Company, LLP & MCA/ROC Compliance',
           description: 'Annual filings (AOC-4, MGT-7), director KYC, board resolutions, and statutory registers.'
         },
         {
-          name: 'Payroll, payslips, full & final and PF/ESI support',
+          name: 'Payroll & Compliance',
           description: 'End-to-end salary processing, structured payslips, FnF settlements, and labour welfare filings.'
         },
         {
-          name: 'Udyam, IEC, FSSAI & business licences',
+          name: 'EPF Establishment Registration & Compliance',
+          description: 'PF code registration, ECR filing, UAN/KYC, challan coordination and EPFO notice support.'
+        },
+        {
+          name: 'ESIC Establishment Registration & Compliance',
+          description: 'ESIC registration, IP number allocation, monthly ESI contribution and compliance management.'
+        },
+        {
+          name: 'DSC Token Services',
+          description: 'New DSC application, renewal, USB token procurement, installation and digital signing guidance.'
+        },
+        {
+          name: 'Udyam, IEC, FSSAI & Business Licences',
           description: 'Micro & SME registrations, import-export code, food safety licences, and local municipal permits.'
         },
         {
-          name: 'Trademark search & application support',
+          name: 'Trademark Search & Application Support',
           description: 'Brand trademark search, classification filing, and coordination for IP protection.'
         },
         {
-          name: 'Financial documents, certificates & audit coordination',
-          description: 'Turnover certificates, net worth declarations, and professional partner liaison.'
+          name: 'Certificates & Documentation',
+          description: 'Turnover certificates, net worth declarations, CMA data and professional partner liaison.'
         },
         {
-          name: 'Audit schedules & notice coordination',
+          name: 'Audit Schedules & Notice Coordination',
           description: 'Tax audit readiness, statutory audit schedule preparation, and assessment notice handling.'
         }
       ]
@@ -104,36 +124,35 @@ export default function Services({ onSelectService }) {
       icon: TrendingUp,
       services: [
         {
-          name: 'Monthly MIS & management reports',
+          name: 'Monthly MIS & Management Reports',
           description: 'Executive dashboards showing revenue drivers, cost centres, and working capital health.'
         },
         {
-          name: 'Budget preparation & variance analysis',
+          name: 'Budget Preparation & Variance Analysis',
           description: 'Detailed operating budgets matched against actuals to identify overspends and savings.'
         },
         {
-          name: 'Cash-flow forecasts & expense monitoring',
+          name: 'Cash-flow Forecasts & Expense Monitoring',
           description: '13-week forward-looking rolling cash forecasts to ensure liquidity and working capital stability.'
         },
         {
-          name: 'Profitability, KPI & trend dashboards',
+          name: 'Profitability, KPI & Trend Dashboards',
           description: 'Unit economics, gross margin tracking, customer acquisition cost, and profitability analysis.'
         },
         {
-          name: 'CMA data, projections & bank-loan financial packs',
+          name: 'CMA Data, Projections & Bank-Loan Financial Packs',
           description: 'Credit Monitoring Arrangement packs, DSCR projections, and lender-ready financial dossiers.'
         }
       ]
     }
   ];
 
-  // Filtering
   const filteredCategories = serviceCategories
     .filter(cat => activeFilter === 'all' || cat.id === activeFilter)
     .map(cat => ({
       ...cat,
-      services: cat.services.filter(s => 
-        searchTerm.trim() === '' || 
+      services: cat.services.filter(s =>
+        searchTerm.trim() === '' ||
         s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         s.description.toLowerCase().includes(searchTerm.toLowerCase())
       )
@@ -150,24 +169,22 @@ export default function Services({ onSelectService }) {
   return (
     <section id="services" className="section services-section">
       <div className="container">
-        
-        {/* Section Header */}
+
         <div className="services-header-row">
           <div>
             <span className="section-tag">01 / SERVICES</span>
             <h2 className="section-heading">Complete support across your business journey.</h2>
             <p className="section-lead">
-              Services are grouped by customer need so visitors can quickly find the right support. 
+              Services are grouped by customer need so visitors can quickly find the right support.
               Each service item links directly to our enquiry desk with tailored onboarding.
             </p>
           </div>
 
-          {/* Quick Search */}
           <div className="service-search-box">
             <Search size={18} className="search-icon" />
             <label className="visually-hidden" htmlFor="service-search">Search services</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               id="service-search"
               placeholder="Search a service (e.g. GST, MIS, Payroll)..."
               value={searchTerm}
@@ -175,9 +192,9 @@ export default function Services({ onSelectService }) {
               className="service-search-input"
             />
             {searchTerm && (
-              <button 
-                type="button" 
-                onClick={() => setSearchTerm('')} 
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
                 className="clear-search-btn"
               >
                 Clear
@@ -186,10 +203,9 @@ export default function Services({ onSelectService }) {
           </div>
         </div>
 
-        {/* Filter Tabs */}
         <div className="category-filter-bar" aria-label="Filter services by category">
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`filter-chip ${activeFilter === 'all' ? 'active' : ''}`}
             onClick={() => setActiveFilter('all')}
             aria-pressed={activeFilter === 'all'}
@@ -197,9 +213,9 @@ export default function Services({ onSelectService }) {
             All Categories ({serviceCategories.reduce((acc, c) => acc + c.services.length, 0)})
           </button>
           {serviceCategories.map((cat) => (
-            <button 
+            <button
               key={cat.id}
-              type="button" 
+              type="button"
               className={`filter-chip ${activeFilter === cat.id ? 'active' : ''}`}
               onClick={() => setActiveFilter(cat.id)}
               aria-pressed={activeFilter === cat.id}
@@ -209,14 +225,12 @@ export default function Services({ onSelectService }) {
           ))}
         </div>
 
-        {/* Categories Grid */}
         <div className="services-categories-container">
           {filteredCategories.map((cat) => {
             const Icon = cat.icon;
             return (
               <div key={cat.id} className="category-block">
-                
-                {/* Category Header */}
+
                 <div className="category-block-header">
                   <div className="category-meta-left">
                     <div className="category-icon-box">
@@ -230,11 +244,10 @@ export default function Services({ onSelectService }) {
                   <p className="category-tagline">{cat.tagline}</p>
                 </div>
 
-                {/* Service Cards Grid */}
                 <div className="services-items-grid">
                   {cat.services.map((item, idx) => (
-                    <div 
-                      key={idx} 
+                    <div
+                      key={idx}
                       className="service-interactive-card"
                       onClick={() => onSelectService(cat.id, item.name)}
                       onKeyDown={(event) => handleServiceKeyDown(event, cat.id, item.name)}
@@ -247,7 +260,7 @@ export default function Services({ onSelectService }) {
                         <h4 className="service-item-name">{item.name}</h4>
                       </div>
                       <p className="service-item-desc">{item.description}</p>
-                      
+
                       <div className="service-card-action">
                         <span className="action-text">Enquire for this service</span>
                         <ArrowRight size={14} className="action-arrow" />
@@ -261,13 +274,12 @@ export default function Services({ onSelectService }) {
           })}
         </div>
 
-        {/* Bottom Scope Assurance Note */}
         <div className="services-footer-assurance">
           <div className="assurance-text">
             <strong>Need a combined scope?</strong> We structure custom recurring scopes incorporating bookkeeping, tax filings, and monthly MIS under one coordinated desk.
           </div>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={() => onSelectService('custom', 'Custom Multi-Service Advisory Scope')}
             className="btn btn-forest btn-sm"
           >

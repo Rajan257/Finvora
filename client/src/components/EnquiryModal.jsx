@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle, AlertCircle, ShieldCheck } from 'lucide-react';
 import useDialog from '../useDialog';
 
-export default function EnquiryModal({ 
-  isOpen, 
-  onClose, 
-  initialValues = {}, 
-  onSuccess 
+export default function EnquiryModal({
+  isOpen,
+  onClose,
+  initialValues = {},
+  onSuccess
 }) {
   const [formData, setFormData] = useState({
     fullName: '',
@@ -137,7 +137,7 @@ export default function EnquiryModal({
 
   return (
     <div className="modal-backdrop" onClick={handleClose}>
-      <div 
+      <div
         ref={dialogRef}
         className="modal-container consultation-modal-container animate-fade-in"
         onClick={(e) => e.stopPropagation()}
@@ -154,9 +154,9 @@ export default function EnquiryModal({
               <p className="modal-subtitle">One Coordinated Service Desk • Direct Intake</p>
             </div>
           </div>
-          <button 
-            type="button" 
-            onClick={handleClose} 
+          <button
+            type="button"
+            onClick={handleClose}
             className="btn-close-modal"
             aria-label="Close modal"
             data-dialog-autofocus
@@ -182,13 +182,13 @@ export default function EnquiryModal({
                 <strong>{submittedData.referenceId}</strong>
               </div>
               <p className="modal-success-text">
-                Your consultation request is logged in FINOVARA's Coordinated Service Desk. 
-                Our senior advisory team will review your business type and requirements under 
+                Your consultation request is logged in FINOVARA's Coordinated Service Desk.
+                Our senior advisory team will review your business type and requirements under
                 <strong> Stage 01: Understand</strong>.
               </p>
               <div className="modal-actions-centered">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   onClick={handleClose}
                   className="btn btn-forest"
                 >
@@ -198,14 +198,14 @@ export default function EnquiryModal({
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="finovara-enquiry-form">
-              
+
               <div className="form-row-2">
                 <div className="form-field-group">
                   <label htmlFor="m_fullName" className="field-label">
                     Full Name <span className="req-star">*</span>
                   </label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     id="m_fullName"
                     name="fullName"
                     required
@@ -220,8 +220,8 @@ export default function EnquiryModal({
                   <label htmlFor="m_phone" className="field-label">
                     Phone Number <span className="req-star">*</span>
                   </label>
-                  <input 
-                    type="tel" 
+                  <input
+                    type="tel"
                     id="m_phone"
                     name="phone"
                     required
@@ -237,8 +237,8 @@ export default function EnquiryModal({
                 <label htmlFor="m_email" className="field-label">
                   Email Address <span className="req-star">*</span>
                 </label>
-                <input 
-                  type="email" 
+                <input
+                  type="email"
                   id="m_email"
                   name="email"
                   required
@@ -254,7 +254,7 @@ export default function EnquiryModal({
                   <label htmlFor="m_businessType" className="field-label">
                     Business Type <span className="req-star">*</span>
                   </label>
-                  <select 
+                  <select
                     id="m_businessType"
                     name="businessType"
                     required
@@ -273,7 +273,7 @@ export default function EnquiryModal({
                   <label htmlFor="m_serviceRequired" className="field-label">
                     Service Required <span className="req-star">*</span>
                   </label>
-                  <select 
+                  <select
                     id="m_serviceRequired"
                     name="serviceRequired"
                     required
@@ -300,7 +300,7 @@ export default function EnquiryModal({
                 <label htmlFor="m_requirementDetails" className="field-label">
                   Brief Requirement / Deadline <span className="req-star">*</span>
                 </label>
-                <textarea 
+                <textarea
                   id="m_requirementDetails"
                   name="requirementDetails"
                   required
@@ -312,8 +312,8 @@ export default function EnquiryModal({
                 />
               </div>
 
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 disabled={loading}
                 className="btn btn-lime btn-block"
               >

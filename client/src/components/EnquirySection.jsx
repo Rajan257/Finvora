@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Send, 
-  MapPin, 
+import {
+  Send,
+  MapPin,
   Mail,
   Phone,
   Clock,
-  CheckCircle, 
-  AlertCircle, 
+  CheckCircle,
+  AlertCircle,
   ShieldCheck
 } from 'lucide-react';
 
@@ -16,8 +16,8 @@ const contactDetails = {
   hours: import.meta.env.VITE_FINOVARA_HOURS || ''
 };
 
-export default function EnquirySection({ 
-  initialValues = {}, 
+export default function EnquirySection({
+  initialValues = {},
   onSuccessEnquiry
 }) {
   const [formData, setFormData] = useState({
@@ -34,7 +34,6 @@ export default function EnquirySection({
   const [errorMsg, setErrorMsg] = useState('');
   const [successData, setSuccessData] = useState(null);
 
-  // Sync external pre-selected values and logged-in user profile
   useEffect(() => {
     if (initialValues) {
       setFormData(prev => ({
@@ -64,17 +63,28 @@ export default function EnquirySection({
     'GST Registration & Return Support',
     'Input Tax Credit (ITC) Reconciliation',
     'TDS Support & Tax Compliance Tracking',
-    'Income-tax Return Preparation (ITR)',
+    'Income Tax Return Preparation (ITR)',
+    'Company & LLP Registration',
     'Company, LLP & MCA/ROC Compliance',
-    'Payroll, Payslips & PF/ESI Support',
+    'Payroll & Compliance',
+    'EPF Establishment Registration & Compliance',
+    'Employee UAN & KYC Assistance',
+    'Monthly PF Contribution & ECR Filing Support',
+    'ESIC Establishment Registration & Compliance',
+    'Employee Registration & IP Number Assistance',
+    'Monthly ESI Contribution Support',
+    'DSC Token Services – New Application',
+    'DSC Token Services – Renewal',
+    'DSC Installation & Configuration',
     'Udyam, IEC, FSSAI & Business Licences',
     'Trademark Search & Application Support',
-    'Financial Documents & CMA Loan Pack',
+    'Certificates & Documentation',
     'Audit Schedules & Notice Coordination',
     'Monthly MIS & Management Reports',
     'Budget Preparation & Variance Analysis',
     'Cash-flow Forecasts & Expense Monitoring',
     'Profitability, KPI & Trend Dashboards',
+    'CMA Data, Projections & Bank-Loan Financial Packs',
     'Coordinated Service Desk Advisory (Full Scope)'
   ];
 
@@ -111,7 +121,6 @@ export default function EnquirySection({
     e.preventDefault();
     setErrorMsg('');
 
-    // Client-side validations
     if (!formData.fullName.trim()) {
       setErrorMsg('Please enter your full name.');
       return;
@@ -153,7 +162,7 @@ export default function EnquirySection({
       if (response.ok && result.success) {
         setSuccessData(result);
         if (onSuccessEnquiry) onSuccessEnquiry(result);
-        // Reset form
+
         setFormData({
           fullName: '',
           phone: '',
@@ -177,22 +186,20 @@ export default function EnquirySection({
   return (
     <section id="contact" className="section section-deep enquiry-section">
       <div className="container">
-        
-        {/* Section Header */}
+
         <div className="enquiry-top-header">
           <span className="section-tag">04 / CONTACT &amp; ENQUIRY</span>
           <h2 className="section-heading">Let's make business simpler.</h2>
           <p className="section-lead">
-            Connect directly with our Coordinated Service Desk. Tell us about your business structure, 
+            Connect directly with our Coordinated Service Desk. Tell us about your business structure,
             service priorities, and deadlines to receive a structured scope proposal.
           </p>
         </div>
 
         <div className="grid-2 enquiry-main-grid">
-          
-          {/* Left Column: Client Contact Information */}
+
           <div className="contact-info-panel">
-            
+
             <div className="panel-header-box">
               <span className="desk-online-badge">
                 <span className="pulsing-green-dot"></span>
@@ -225,9 +232,8 @@ export default function EnquirySection({
 
           </div>
 
-          {/* Right Column: Functional Enquiry Form */}
           <div className="enquiry-form-card">
-            
+
             <div className="form-card-header">
               <h3 className="form-title">Consultation Enquiry Form</h3>
             </div>
@@ -248,8 +254,8 @@ export default function EnquirySection({
                     Reference ID: <strong>{successData.referenceId}</strong>
                   </div>
                   <p className="success-next">{successData.nextStep}</p>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setSuccessData(null)}
                     className="btn btn-sm btn-lime mt-2"
                   >
@@ -260,15 +266,14 @@ export default function EnquirySection({
             )}
 
             <form onSubmit={handleSubmit} className="finovara-enquiry-form">
-              
-              {/* Full Name & Phone Number */}
+
               <div className="form-row-2">
                 <div className="form-field-group">
                   <label htmlFor="fullName" className="field-label">
                     Full Name <span className="req-star">*</span>
                   </label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     id="fullName"
                     name="fullName"
                     required
@@ -283,8 +288,8 @@ export default function EnquirySection({
                   <label htmlFor="phone" className="field-label">
                     Phone Number <span className="req-star">*</span>
                   </label>
-                  <input 
-                    type="tel" 
+                  <input
+                    type="tel"
                     id="phone"
                     name="phone"
                     required
@@ -296,13 +301,12 @@ export default function EnquirySection({
                 </div>
               </div>
 
-              {/* Email Address */}
               <div className="form-field-group">
                 <label htmlFor="email" className="field-label">
                   Email Address <span className="req-star">*</span>
                 </label>
-                <input 
-                  type="email" 
+                <input
+                  type="email"
                   id="email"
                   name="email"
                   required
@@ -313,12 +317,11 @@ export default function EnquirySection({
                 />
               </div>
 
-              {/* Business Type */}
               <div className="form-field-group">
                 <label htmlFor="businessType" className="field-label">
                   Business Type <span className="req-star">*</span>
                 </label>
-                <select 
+                <select
                   id="businessType"
                   name="businessType"
                   required
@@ -333,12 +336,11 @@ export default function EnquirySection({
                 </select>
               </div>
 
-              {/* Service Required */}
               <div className="form-field-group">
                 <label htmlFor="serviceRequired" className="field-label">
                   Service Required <span className="req-star">*</span>
                 </label>
-                <select 
+                <select
                   id="serviceRequired"
                   name="serviceRequired"
                   required
@@ -353,14 +355,13 @@ export default function EnquirySection({
                 </select>
               </div>
 
-              {/* Package tag (if selected from pricing section) */}
               {formData.selectedPackage && (
                 <div className="selected-package-badge-row">
                   <span className="selected-tag-label">Selected Advisory Plan:</span>
                   <span className="selected-tag-val">{formData.selectedPackage}</span>
-                  <button 
-                    type="button" 
-                    className="btn-clear-tag" 
+                  <button
+                    type="button"
+                    className="btn-clear-tag"
                     onClick={() => setFormData(p => ({ ...p, selectedPackage: '' }))}
                     aria-label="Remove selected advisory plan"
                   >
@@ -369,12 +370,11 @@ export default function EnquirySection({
                 </div>
               )}
 
-              {/* Brief requirement / deadline */}
               <div className="form-field-group">
                 <label htmlFor="requirementDetails" className="field-label">
                   Brief Requirement / Deadline <span className="req-star">*</span>
                 </label>
-                <textarea 
+                <textarea
                   id="requirementDetails"
                   name="requirementDetails"
                   required
@@ -387,9 +387,8 @@ export default function EnquirySection({
                 <span className="field-helper">Minimum 10 characters. Include any urgent statutory deadlines.</span>
               </div>
 
-              {/* Submit Button */}
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 disabled={loading}
                 className="btn btn-lime btn-block submit-enquiry-btn"
               >

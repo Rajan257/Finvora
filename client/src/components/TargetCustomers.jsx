@@ -1,11 +1,11 @@
 import React from 'react';
-import { 
-  User, 
-  Store, 
-  Rocket, 
-  Factory, 
-  ArrowRight, 
-  CheckCircle2 
+import {
+  User,
+  Store,
+  Rocket,
+  Factory,
+  ArrowRight,
+  CheckCircle2
 } from 'lucide-react';
 
 export default function TargetCustomers({ onSelectCustomerType }) {
@@ -74,8 +74,7 @@ export default function TargetCustomers({ onSelectCustomerType }) {
   return (
     <section id="customers" className="section target-customers-section">
       <div className="container">
-        
-        {/* Section Header */}
+
         <div className="section-head-block text-center">
           <span className="section-tag">03 / TRUST & ENQUIRIES</span>
           <h2 className="section-heading">Built for every stage of business.</h2>
@@ -84,13 +83,12 @@ export default function TargetCustomers({ onSelectCustomerType }) {
           </p>
         </div>
 
-        {/* 4 Customer Segment Cards */}
         <div className="grid-2 customer-segments-grid">
           {customerSegments.map((segment) => {
             const Icon = segment.icon;
             return (
-              <div 
-                key={segment.id} 
+              <div
+                key={segment.id}
                 className="customer-segment-card"
                 onClick={() => onSelectCustomerType(segment.id)}
                 onKeyDown={(event) => handleSegmentKeyDown(event, segment.id)}

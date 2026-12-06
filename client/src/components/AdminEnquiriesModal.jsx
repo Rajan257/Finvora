@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  Inbox, 
-  RefreshCw, 
-  Search, 
+import {
+  X,
+  Inbox,
+  RefreshCw,
+  Search,
   CheckCircle2,
   Database
 } from 'lucide-react';
@@ -67,16 +67,16 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
 
   return (
     <div className="modal-backdrop" onClick={handleClose}>
-      <div 
+      <div
         ref={dialogRef}
-        className="modal-container admin-drawer-modal" 
+        className="modal-container admin-drawer-modal"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="enquiries-dialog-title"
         tabIndex={-1}
       >
-        {/* Modal Header */}
+
         <div className="modal-header">
           <div className="modal-title-row">
             <div className="admin-inbox-badge">
@@ -93,17 +93,17 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
           </div>
 
           <div className="modal-actions-right">
-            <button 
-              type="button" 
-              onClick={fetchEnquiries} 
-              className="btn-icon-action" 
+            <button
+              type="button"
+              onClick={fetchEnquiries}
+              className="btn-icon-action"
               title="Refresh records"
               disabled={loading}
             >
               <RefreshCw size={18} className={loading ? 'spin-anim' : ''} />
             </button>
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={handleClose}
               className="btn-close-modal"
               aria-label="Close dialog"
@@ -114,15 +114,14 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Modal Body */}
         <div className="modal-body admin-drawer-body">
-          
+
           <div className="admin-controls-strip">
             <div className="search-wrap">
               <Search size={16} />
               <label className="visually-hidden" htmlFor="enquiry-search">Search enquiries</label>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 id="enquiry-search"
                 placeholder="Search by reference ID, name, email or service..."
                 value={searchQuery}
@@ -194,8 +193,8 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
                         </span>
                       </td>
                       <td>
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           onClick={() => setSelectedEnquiry(item)}
                           className="btn btn-outline-dark btn-sm"
                         >
@@ -209,7 +208,6 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
             </div>
           )}
 
-          {/* Detailed Item View Modal Sub-overlay */}
           {selectedEnquiry && (
             <div className="enquiry-detail-overlay" role="dialog" aria-modal="true" aria-label="Enquiry details">
               <div className="enquiry-detail-card animate-fade-in">
@@ -218,8 +216,8 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
                     <span className="detail-ref-label">ENQUIRY RECORD</span>
                     <h4>{selectedEnquiry.referenceId}</h4>
                   </div>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setSelectedEnquiry(null)}
                     className="btn-close-sub"
                     aria-label="Close enquiry details"
@@ -266,8 +264,8 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
                   <span className="registered-time">
                     Logged: {new Date(selectedEnquiry.createdAt).toLocaleString()}
                   </span>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setSelectedEnquiry(null)}
                     className="btn btn-forest btn-sm"
                   >
@@ -280,7 +278,6 @@ export default function AdminEnquiriesModal({ isOpen, onClose }) {
 
         </div>
 
-        {/* Modal Footer */}
         <div className="modal-footer">
           <div className="footer-left-info">
             <CheckCircle2 size={16} />

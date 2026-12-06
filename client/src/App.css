@@ -1,13 +1,4 @@
-/* ==========================================================================
-   FINOVARA COMPONENT STYLESHEET
-   Brand Palette:
-     Forest Green: #123D2B
-     Profit Lime:  #B8E04A
-     Clean White:  #F5F8F3
-     Deep Green:   #10271D
-   ========================================================================== */
 
-/* App Wrapper */
 .finovara-app {
   min-height: 100vh;
   display: flex;
@@ -16,9 +7,6 @@
   color: var(--text-primary);
 }
 
-/* --------------------------------------------------------------------------
-   Top Banner & Header
-   -------------------------------------------------------------------------- */
 .top-banner {
   background-color: var(--color-deep-green);
   color: var(--color-clean-white);
@@ -80,7 +68,6 @@
   height: 80px;
 }
 
-/* Brand Logo */
 .brand-logo {
   display: flex;
   align-items: center;
@@ -141,7 +128,6 @@
   font-family: var(--font-mono);
 }
 
-/* Nav Links */
 .desktop-nav {
   display: flex;
   align-items: center;
@@ -158,7 +144,6 @@
   white-space: nowrap;
   transition: color var(--transition-fast);
 }
-
 
 .nav-item:hover {
   color: var(--color-forest-green);
@@ -216,7 +201,6 @@
   transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
 
-/* Invisible hover bridge connecting navlink and dropdown */
 .desktop-others-menu::before {
   content: '';
   position: absolute;
@@ -294,7 +278,6 @@
   padding: 6px;
 }
 
-/* Mobile Menu */
 .mobile-menu-drawer {
   background-color: var(--color-deep-green);
   color: var(--color-clean-white);
@@ -378,9 +361,6 @@
   gap: 10px;
 }
 
-/* --------------------------------------------------------------------------
-   Hero Section
-   -------------------------------------------------------------------------- */
 .hero-section {
   background: linear-gradient(135deg, var(--color-deep-green) 0%, var(--color-forest-green) 100%);
   color: var(--color-clean-white);
@@ -484,7 +464,6 @@
   background-color: var(--color-profit-lime);
 }
 
-/* Service Desk Card (Page 1) */
 .hero-desk-wrapper {
   display: flex;
   justify-content: flex-end;
@@ -633,9 +612,6 @@
   margin-bottom: 40px;
 }
 
-/* --------------------------------------------------------------------------
-   Services Section (01 / SERVICES)
-   -------------------------------------------------------------------------- */
 .services-header-row {
   display: flex;
   justify-content: space-between;
@@ -854,9 +830,6 @@
   color: var(--color-forest-green);
 }
 
-/* --------------------------------------------------------------------------
-   Packages & Pricing Section (02 / PACKAGES & DELIVERY)
-   -------------------------------------------------------------------------- */
 .pricing-cards-grid {
   margin-bottom: 40px;
 }
@@ -1031,7 +1004,6 @@
   color: var(--text-muted);
 }
 
-/* Pricing Transparency Accordion */
 .scope-estimator-wrapper {
   background-color: #FFFFFF;
   border: 1px solid var(--border-light);
@@ -1112,9 +1084,6 @@
   font-family: var(--font-mono);
 }
 
-/* --------------------------------------------------------------------------
-   How It Works (01 Understand, 02 Scope & onboard, 03 Prepare & review, 04 Deliver & track)
-   -------------------------------------------------------------------------- */
 .how-it-works-section {
   background: var(--color-forest-green);
 }
@@ -1236,9 +1205,6 @@
   font-size: 0.9rem;
 }
 
-/* --------------------------------------------------------------------------
-   Operating Controls (BUILT-IN OPERATING CONTROLS)
-   -------------------------------------------------------------------------- */
 .controls-header-badge {
   display: flex;
   align-items: center;
@@ -1364,9 +1330,6 @@
   color: var(--text-muted);
 }
 
-/* --------------------------------------------------------------------------
-   Target Customers (03 / TRUST & ENQUIRIES)
-   -------------------------------------------------------------------------- */
 .customer-segments-grid {
   gap: 28px;
 }
@@ -1486,9 +1449,6 @@
   transform: translateX(4px);
 }
 
-/* --------------------------------------------------------------------------
-   Certificates & Documentation
-   -------------------------------------------------------------------------- */
 .certificates-grid {
   margin-bottom: 32px;
 }
@@ -1581,7 +1541,6 @@
   color: var(--color-lime-dark);
 }
 
-/* Professional Scope Callout (Page 5) */
 .professional-scope-callout {
   background-color: #FFFFFF;
   border: 1.5px solid var(--color-profit-lime);
@@ -1621,9 +1580,6 @@
   color: var(--color-forest-green);
 }
 
-/* --------------------------------------------------------------------------
-   Contact & Enquiry Section (04 / CONTACT / ENQUIRY SECTION)
-   -------------------------------------------------------------------------- */
 .enquiry-section {
   background-color: var(--color-deep-green);
   color: var(--color-clean-white);
@@ -1741,8 +1697,6 @@
   gap: 8px;
 }
 
-
-/* Enquiry Form Card */
 .enquiry-form-card {
   background-color: #FFFFFF;
   color: var(--text-primary);
@@ -1869,7 +1823,6 @@
   justify-content: center;
 }
 
-/* Alerts */
 .form-alert {
   display: flex;
   align-items: flex-start;
@@ -1919,9 +1872,6 @@
   color: #15803d;
 }
 
-/* --------------------------------------------------------------------------
-   FAQ Section
-   -------------------------------------------------------------------------- */
 .faqs-accordion {
   display: flex;
   flex-direction: column;
@@ -2009,9 +1959,6 @@
   color: var(--text-muted);
 }
 
-/* --------------------------------------------------------------------------
-   Footer
-   -------------------------------------------------------------------------- */
 .site-footer {
   background-color: var(--color-deep-green);
   color: var(--color-clean-white);
@@ -2284,9 +2231,6 @@
   color: var(--color-profit-lime);
 }
 
-/* --------------------------------------------------------------------------
-   Modals & Overlays
-   -------------------------------------------------------------------------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -2298,7 +2242,6 @@
   justify-content: center;
   padding: 20px;
 }
-
 
 .modal-container {
   background-color: #FFFFFF;
@@ -2403,7 +2346,6 @@
   margin: 0 auto 24px;
 }
 
-/* Legal Modal */
 .legal-modal-container {
   max-width: 800px;
 }
@@ -2456,7 +2398,6 @@
   font-weight: 700;
 }
 
-/* Admin / Desk Inquiries Drawer */
 .admin-drawer-modal {
   max-width: 1040px;
 }
@@ -2643,7 +2584,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* Detail Sub-overlay */
 .enquiry-detail-overlay {
   position: absolute;
   inset: 0;
@@ -2740,9 +2680,6 @@
   color: var(--text-muted);
 }
 
-/* --------------------------------------------------------------------------
-   Responsive refinements and accessible interaction states
-   -------------------------------------------------------------------------- */
 .finovara-app,
 .finovara-app * {
   min-width: 0;
@@ -3049,12 +2986,6 @@
   }
 }
 
-
-/* ==========================================================================
-   BETTER AUTH & NAVBAR USER PROFILE STYLES
-   ========================================================================== */
-
-/* Navbar Auth Trigger Button */
 .btn-auth-trigger {
   display: inline-flex;
   align-items: center;
@@ -3082,7 +3013,6 @@
   color: var(--color-profit-lime);
 }
 
-/* User Account Profile Pill in Navbar */
 .user-nav-dropdown-wrap {
   position: relative;
   display: inline-flex;
@@ -3147,7 +3077,6 @@
   transform: rotate(180deg);
 }
 
-/* User Dropdown Menu */
 .user-dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -3244,7 +3173,6 @@
   color: #9b2c2c;
 }
 
-/* Auth Modal Specifics */
 .auth-modal-container {
   max-width: 480px;
   border: 1px solid var(--border-light);
@@ -3303,7 +3231,6 @@
   padding: 24px;
 }
 
-/* Social Buttons */
 .auth-social-block {
   display: flex;
   flex-direction: column;
@@ -3355,7 +3282,6 @@
   color: var(--color-forest-green);
 }
 
-/* Divider */
 .auth-divider {
   display: flex;
   align-items: center;
@@ -3377,7 +3303,6 @@
   letter-spacing: 0.05em;
 }
 
-/* Input with Icon */
 .input-with-icon {
   position: relative;
   display: flex;
@@ -3421,7 +3346,6 @@
   padding-right: 38px;
 }
 
-/* Alerts */
 .auth-alert {
   display: flex;
   align-items: flex-start;
@@ -3450,7 +3374,6 @@
   margin-top: 1px;
 }
 
-/* Instant Activation Note */
 .auth-no-verify-note {
   display: flex;
   align-items: flex-start;
@@ -3472,7 +3395,6 @@
   margin-top: 1px;
 }
 
-/* Auth Submit Button */
 .auth-submit-btn {
   margin-top: 8px;
   padding: 13px 20px;
@@ -3482,7 +3404,6 @@
   gap: 10px;
 }
 
-/* Spinner */
 .auth-spinner {
   width: 18px;
   height: 18px;
@@ -3497,7 +3418,6 @@
   height: 16px;
 }
 
-/* Footer Switch */
 .auth-modal-footer-switch {
   margin-top: 18px;
   text-align: center;
@@ -3532,7 +3452,6 @@
   text-align: center;
 }
 
-/* Mobile User Info */
 .mobile-user-card {
   background-color: rgba(245, 248, 243, 0.08);
   border: 1px solid rgba(184, 224, 74, 0.3);
@@ -3565,8 +3484,6 @@
   white-space: nowrap;
 }
 
-
-/* Account Verified Badge in Enquiries Table */
 .account-verified-tag {
   display: inline-block;
   margin-left: 6px;
