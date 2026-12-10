@@ -91,10 +91,9 @@ export default function HowItWorks({ onOpenEnquiry }) {
           <button
             type="button"
             onClick={() => onOpenEnquiry({ serviceRequired: 'Stage 01: Initial Understand Consultation' })}
-            className="btn btn-lime"
+            className="btn btn-forest"
           >
-            <span className="btn-mark">■</span>
-            <span>START STAGE 01 CONSULTATION</span>
+            <span>Start Stage 01 Consultation</span>
           </button>
         </div>
 

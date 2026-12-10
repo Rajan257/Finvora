@@ -82,77 +82,74 @@ const DSC_SERVICES = [
 
 export default function DSCTokenServices({ onOpenServiceForm }) {
   return (
-    <section id="dsc-token" className="section" style={{ background: 'var(--color-clean-white, #F5F8F3)' }}>
+    <section id="dsc-token" className="section section-white">
       <div className="container">
-
-        <span className="section-tag">03 / COMPLIANCE &amp; BUSINESS SETUP</span>
-        <h2 className="section-heading">
-          DSC Token Services — Digital Signature Certificates
-        </h2>
-        <p className="section-lead">
-          A Digital Signature Certificate (DSC) is an encrypted digital identity stored on a USB
-          cryptographic token. It is used to authenticate you and sign documents legally on
-          government portals — GST, MCA, Income Tax, EPFO, and e-Tendering platforms — replacing
-          wet-ink signatures with tamper-proof electronic equivalents.
-        </p>
-
-        <div style={styles.partHeader}>
-          <span style={styles.partLabel}>PART 01</span>
-          <h3 style={styles.partTitle}>What is a DSC Token?</h3>
+        <div className="section-head-block">
+          <span className="section-tag">03 / COMPLIANCE &amp; BUSINESS SETUP</span>
+          <h2 className="section-heading">
+            DSC Token Services — Digital Signature Certificates
+          </h2>
+          <p className="section-lead">
+            A Digital Signature Certificate (DSC) is an encrypted digital identity stored on a USB
+            cryptographic token. It is used to authenticate you and sign documents legally on
+            government portals — GST, MCA, Income Tax, EPFO, and e-Tendering platforms — replacing
+            wet-ink signatures with tamper-proof electronic equivalents.
+          </p>
         </div>
 
-        <div className="grid-2" style={styles.infoGrid}>
+        <div className="dsc-part-header">
+          <span className="dsc-part-label">Part 01</span>
+          <h3 className="dsc-part-title">What is a DSC Token?</h3>
+        </div>
+
+        <div className="grid-2 dsc-info-grid">
           {INFO_CARDS.map((card) => (
-            <div key={card.id} style={styles.infoCard}>
-              <div style={styles.infoCardNum}>{String(card.id).padStart(2, '0')}</div>
-              <h4 style={styles.infoCardTitle}>{card.title}</h4>
-              <p style={styles.infoCardBody}>{card.body}</p>
+            <div key={card.id} className="dsc-info-card">
+              <div className="dsc-info-num">{String(card.id).padStart(2, '0')}</div>
+              <h4 className="dsc-info-title">{card.title}</h4>
+              <p className="dsc-info-body">{card.body}</p>
             </div>
           ))}
         </div>
 
-        <div style={styles.partHeader}>
-          <span style={styles.partLabel}>PART 02</span>
-          <h3 style={styles.partTitle}>How to Obtain a DSC</h3>
+        <div className="dsc-part-header">
+          <span className="dsc-part-label">Part 02</span>
+          <h3 className="dsc-part-title">How to Obtain a DSC</h3>
         </div>
 
-        <div style={styles.timeline}>
+        <div className="dsc-timeline">
           {STEPS.map((step, idx) => (
-            <div key={step.num} style={styles.timelineItem}>
-
-              {idx < STEPS.length - 1 && <div style={styles.timelineConnector} />}
-
-              <div style={styles.timelineLeft}>
-                <div style={styles.stepCircle}>{step.num}</div>
+            <div key={step.num} className="dsc-timeline-item">
+              {idx < STEPS.length - 1 && <div className="dsc-timeline-connector" />}
+              <div className="dsc-timeline-left">
+                <div className="dsc-step-circle">{step.num}</div>
               </div>
-
-              <div style={styles.timelineContent}>
-                <h4 style={styles.stepTitle}>{step.title}</h4>
-                <p style={styles.stepDesc}>{step.desc}</p>
+              <div className="dsc-timeline-content">
+                <h4 className="dsc-step-title">{step.title}</h4>
+                <p className="dsc-step-desc">{step.desc}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div style={styles.partHeader}>
-          <span style={styles.partLabel}>PART 03</span>
-          <h3 style={styles.partTitle}>Our DSC Services</h3>
+        <div className="dsc-part-header">
+          <span className="dsc-part-label">Part 03</span>
+          <h3 className="dsc-part-title">Our DSC Services</h3>
         </div>
 
-        <div style={styles.servicesGrid}>
+        <div className="dsc-services-grid">
           {DSC_SERVICES.map((svc) => {
             const Icon = svc.Icon;
             return (
-              <div key={svc.name} style={styles.serviceCard}>
-                <div style={styles.serviceIconBox}>
-                  <Icon size={22} color="var(--color-profit-lime, #B8E04A)" />
+              <div key={svc.name} className="dsc-service-card">
+                <div className="dsc-service-icon-box">
+                  <Icon size={18} strokeWidth={1.75} />
                 </div>
-                <h4 style={styles.serviceCardTitle}>{svc.name}</h4>
-                <p style={styles.serviceCardDesc}>{svc.desc}</p>
+                <h4 className="dsc-service-title">{svc.name}</h4>
+                <p className="dsc-service-desc">{svc.desc}</p>
                 <button
                   type="button"
-                  className="btn btn-forest btn-sm"
-                  style={styles.serviceCardBtn}
+                  className="dsc-service-btn"
                   onClick={() => onOpenServiceForm(svc.name)}
                 >
                   <span>Enquire for this service</span>
@@ -163,17 +160,17 @@ export default function DSCTokenServices({ onOpenServiceForm }) {
           })}
         </div>
 
-        <div style={styles.partHeader}>
-          <span style={styles.partLabel}>PART 04</span>
-          <h3 style={styles.partTitle}>Important Disclaimer</h3>
+        <div className="dsc-part-header">
+          <span className="dsc-part-label">Part 04</span>
+          <h3 className="dsc-part-title">Important Disclaimer</h3>
         </div>
 
-        <div style={styles.disclaimerBox}>
-          <div style={styles.disclaimerIconRow}>
-            <AlertTriangle size={20} color="var(--color-forest-green, #123D2B)" />
-            <span style={styles.disclaimerLabel}>Regulatory &amp; Security Notice</span>
+        <div className="dsc-disclaimer-box">
+          <div className="dsc-disclaimer-head">
+            <AlertTriangle size={16} />
+            <span>Regulatory &amp; Security Notice</span>
           </div>
-          <p style={styles.disclaimerText}>
+          <p className="dsc-disclaimer-text">
             Digital Signature Certificates are issued exclusively by licensed Certifying Authorities
             (CAs) appointed under the Information Technology Act, 2000. We provide application
             assistance, coordination, and guidance only.{' '}
@@ -183,248 +180,24 @@ export default function DSCTokenServices({ onOpenServiceForm }) {
           </p>
         </div>
 
-        <div style={styles.ctaRow}>
-          <div style={styles.ctaLeft}>
-            <ShieldCheck size={20} color="var(--color-profit-lime, #B8E04A)" style={{ flexShrink: 0 }} />
-            <p style={styles.ctaText}>
+        <div className="dsc-cta-row">
+          <div className="dsc-cta-left">
+            <ShieldCheck size={18} className="dsc-cta-icon" />
+            <p className="dsc-cta-text">
               Have questions about getting your DSC or renewing an existing one?
               Our team will walk you through the requirements.
             </p>
           </div>
           <button
             type="button"
-            className="btn btn-lime"
+            className="btn btn-forest btn-sm"
             onClick={() => onOpenServiceForm('DSC Token Services — General Enquiry')}
           >
             <span>Enquire about DSC Services</span>
-            <ArrowRight size={16} />
+            <ArrowRight size={15} />
           </button>
         </div>
-
       </div>
     </section>
   );
 }
-
-const FOREST   = '#123D2B';
-const LIME     = '#B8E04A';
-const WHITE    = '#F5F8F3';
-const DEEP     = '#10271D';
-const BORDER   = 'rgba(18,61,43,0.14)';
-const SUBTEXT  = '#3d6b53';
-
-const styles = {
-
-  partHeader: {
-    marginTop: '3rem',
-    marginBottom: '1.25rem',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.75rem',
-    borderBottom: `2px solid ${BORDER}`,
-    paddingBottom: '0.75rem',
-  },
-  partLabel: {
-    fontSize: '0.7rem',
-    fontWeight: 700,
-    letterSpacing: '0.12em',
-    color: LIME,
-    background: FOREST,
-    padding: '0.2rem 0.6rem',
-    borderRadius: '3px',
-    textTransform: 'uppercase',
-  },
-  partTitle: {
-    fontSize: '1.15rem',
-    fontWeight: 700,
-    color: DEEP,
-    margin: 0,
-  },
-
-  infoGrid: {
-    gap: '1rem',
-  },
-  infoCard: {
-    background: '#fff',
-    border: `1.5px solid ${BORDER}`,
-    borderRadius: '10px',
-    padding: '1.5rem',
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  infoCardNum: {
-    fontSize: '2.5rem',
-    fontWeight: 800,
-    color: LIME,
-    lineHeight: 1,
-    marginBottom: '0.5rem',
-    fontVariantNumeric: 'tabular-nums',
-  },
-  infoCardTitle: {
-    fontSize: '0.95rem',
-    fontWeight: 700,
-    color: FOREST,
-    margin: '0 0 0.5rem 0',
-    textTransform: 'uppercase',
-    letterSpacing: '0.04em',
-  },
-  infoCardBody: {
-    fontSize: '0.875rem',
-    color: SUBTEXT,
-    lineHeight: 1.65,
-    margin: 0,
-  },
-
-  timeline: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 0,
-    paddingLeft: '0.5rem',
-  },
-  timelineItem: {
-    display: 'flex',
-    gap: '1.25rem',
-    position: 'relative',
-    paddingBottom: '1.75rem',
-  },
-  timelineConnector: {
-    position: 'absolute',
-    left: '19px',
-    top: '38px',
-    bottom: 0,
-    width: '2px',
-    background: BORDER,
-    zIndex: 0,
-  },
-  timelineLeft: {
-    flexShrink: 0,
-    zIndex: 1,
-  },
-  stepCircle: {
-    width: '38px',
-    height: '38px',
-    borderRadius: '50%',
-    background: FOREST,
-    color: LIME,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontWeight: 800,
-    fontSize: '0.9rem',
-    flexShrink: 0,
-    border: `2px solid ${LIME}`,
-  },
-  timelineContent: {
-    paddingTop: '0.4rem',
-  },
-  stepTitle: {
-    fontSize: '0.95rem',
-    fontWeight: 700,
-    color: DEEP,
-    margin: '0 0 0.3rem 0',
-  },
-  stepDesc: {
-    fontSize: '0.875rem',
-    color: SUBTEXT,
-    lineHeight: 1.65,
-    margin: 0,
-  },
-
-  servicesGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-    gap: '1rem',
-  },
-  serviceCard: {
-    background: '#fff',
-    border: `1.5px solid ${BORDER}`,
-    borderRadius: '10px',
-    padding: '1.5rem',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.6rem',
-    transition: 'box-shadow 0.2s, border-color 0.2s',
-  },
-  serviceIconBox: {
-    width: '42px',
-    height: '42px',
-    borderRadius: '8px',
-    background: FOREST,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: '0.25rem',
-  },
-  serviceCardTitle: {
-    fontSize: '0.95rem',
-    fontWeight: 700,
-    color: DEEP,
-    margin: 0,
-  },
-  serviceCardDesc: {
-    fontSize: '0.85rem',
-    color: SUBTEXT,
-    lineHeight: 1.65,
-    margin: 0,
-    flexGrow: 1,
-  },
-  serviceCardBtn: {
-    marginTop: '0.5rem',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.4rem',
-    alignSelf: 'flex-start',
-    fontSize: '0.8rem',
-  },
-
-  disclaimerBox: {
-    border: `2px solid ${FOREST}`,
-    borderRadius: '10px',
-    padding: '1.5rem',
-    background: 'rgba(18,61,43,0.04)',
-  },
-  disclaimerIconRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.6rem',
-    marginBottom: '0.75rem',
-  },
-  disclaimerLabel: {
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.1em',
-    color: FOREST,
-    textTransform: 'uppercase',
-  },
-  disclaimerText: {
-    fontSize: '0.875rem',
-    color: SUBTEXT,
-    lineHeight: 1.75,
-    margin: 0,
-  },
-
-  ctaRow: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '1.5rem',
-    marginTop: '2.5rem',
-    padding: '1.5rem',
-    background: FOREST,
-    borderRadius: '10px',
-    flexWrap: 'wrap',
-  },
-  ctaLeft: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '0.75rem',
-    flex: 1,
-    minWidth: '220px',
-  },
-  ctaText: {
-    color: WHITE,
-    fontSize: '0.9rem',
-    lineHeight: 1.6,
-    margin: 0,
-  },
-};
