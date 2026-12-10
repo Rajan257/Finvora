@@ -231,13 +231,12 @@ export default function Navbar({
 
           <div className="header-actions">
             <button
-              ref={mobileToggleRef}
               type="button"
               onClick={onOpenAdmin}
               className="btn-leads-preview"
               title="View desk enquiries"
             >
-              <Inbox size={16} />
+              <Inbox size={15} />
               <span className="leads-label">Desk Enquiries</span>
               {enquiryCount > 0 && <span className="lead-count-badge">{enquiryCount}</span>}
             </button>
@@ -326,13 +325,13 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => onOpenEnquiry()}
-              className="btn btn-lime btn-sm"
+              className="btn btn-forest btn-sm"
             >
-              <span className="btn-square-mark">■</span>
-              <span>BOOK A CONSULTATION</span>
+              <span>Book Consultation</span>
             </button>
 
             <button
+              ref={mobileToggleRef}
               type="button"
               className="mobile-toggle"
               onClick={() => {
@@ -343,7 +342,7 @@ export default function Navbar({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
             >
-              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
 
@@ -429,13 +428,13 @@ export default function Navbar({
 
               <button
                 type="button"
-                className="btn btn-lime btn-block"
+                className="btn btn-forest btn-block"
                 onClick={() => {
                   closeMobileMenu();
                   onOpenEnquiry();
                 }}
               >
-                ■ BOOK A CONSULTATION
+                Book Consultation
               </button>
               <button
                 type="button"

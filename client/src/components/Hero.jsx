@@ -49,18 +49,17 @@ export default function Hero({ onOpenEnquiry, onSelectService }) {
             <button
               type="button"
               onClick={() => onOpenEnquiry()}
-              className="btn btn-lime hero-btn-main"
+              className="btn btn-forest hero-btn-main"
             >
-              <span className="btn-mark">■</span>
-              <span>BOOK A CONSULTATION</span>
+              <span>Book a Consultation</span>
+              <ArrowRight size={16} />
             </button>
 
             <a
               href="#services"
-              className="btn btn-outline-white hero-btn-sub"
+              className="btn btn-outline-dark hero-btn-sub"
             >
-              <span className="btn-mark">■</span>
-              <span>EXPLORE SERVICES</span>
+              <span>Explore Services</span>
             </a>
           </div>
 

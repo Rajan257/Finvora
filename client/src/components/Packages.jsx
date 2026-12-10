@@ -127,10 +127,9 @@ export default function Packages({ onSelectPackage }) {
                 <button
                   type="button"
                   onClick={() => onSelectPackage(pkg.name, pkg.price)}
-                  className={`btn btn-block ${pkg.recommended ? 'btn-lime' : 'btn-outline-dark'}`}
+                  className={`btn btn-block ${pkg.recommended ? 'btn-forest' : 'btn-outline-dark'}`}
                 >
-                  <span className="btn-mark">■</span>
-                  <span>GET STARTED WITH {pkg.name}</span>
+                  <span>Get Started with {pkg.name}</span>
                 </button>
               </div>
 

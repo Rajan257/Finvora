@@ -1,4 +1,4 @@
-import { Shield, Heart } from "lucide-react";
+import { Shield, Heart, ArrowRight } from "lucide-react";
 
 const epfoServices = [
   {
@@ -70,8 +70,7 @@ export default function EPFOESICServices({ onOpenServiceForm }) {
   return (
     <section id="epfo-esic" className="section section-alt">
       <div className="container">
-
-        <div className="section-header">
+        <div className="section-head-block">
           <span className="section-tag">03 / COMPLIANCE &amp; BUSINESS SETUP</span>
           <h2 className="section-heading">
             EPFO &amp; ESIC Services — Labour Law Compliance
@@ -82,246 +81,91 @@ export default function EPFOESICServices({ onOpenServiceForm }) {
           </p>
         </div>
 
-        <div className="grid-2" style={{ marginBottom: "3rem" }}>
-
-          <div className="card" style={{ padding: "2rem" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.75rem",
-                marginBottom: "1.25rem",
-              }}
-            >
-              <Shield size={28} color="#123D2B" strokeWidth={2} />
-              <h3 style={{ margin: 0, fontSize: "1.15rem", color: "#123D2B" }}>
-                EPFO — Employees&apos; Provident Fund Organisation
-              </h3>
+        <div className="grid-2 epfo-overview-grid">
+          <div className="epfo-overview-card">
+            <div className="epfo-card-head">
+              <Shield size={20} strokeWidth={1.75} className="epfo-head-icon" />
+              <h3>EPFO — Employees&apos; Provident Fund Organisation</h3>
             </div>
-            <ul style={{ paddingLeft: "1.25rem", lineHeight: "1.85", margin: 0 }}>
+            <ul className="epfo-overview-list">
               <li>Statutory body under Ministry of Labour</li>
               <li>Mandatory for establishments with 20+ employees</li>
-              <li>
-                PF contribution: 12% employee + 12% employer (on basic + DA)
-              </li>
+              <li>PF contribution: 12% employee + 12% employer (on basic + DA)</li>
               <li>Covers retirement corpus, insurance (EDLI), and pension (EPS)</li>
               <li>Managed via EPFO Unified Portal</li>
             </ul>
           </div>
 
-          <div className="card" style={{ padding: "2rem" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.75rem",
-                marginBottom: "1.25rem",
-              }}
-            >
-              <Heart size={28} color="#123D2B" strokeWidth={2} />
-              <h3 style={{ margin: 0, fontSize: "1.15rem", color: "#123D2B" }}>
-                ESIC — Employees&apos; State Insurance Corporation
-              </h3>
+          <div className="epfo-overview-card">
+            <div className="epfo-card-head">
+              <Heart size={20} strokeWidth={1.75} className="epfo-head-icon" />
+              <h3>ESIC — Employees&apos; State Insurance Corporation</h3>
             </div>
-            <ul style={{ paddingLeft: "1.25rem", lineHeight: "1.85", margin: 0 }}>
+            <ul className="epfo-overview-list">
               <li>Social security scheme for employees earning ≤ ₹21,000/month</li>
-              <li>
-                ESI contribution: 0.75% employee + 3.25% employer
-              </li>
-              <li>
-                Provides medical, sickness, maternity, and disablement benefits
-              </li>
-              <li>
-                Managed via ESIC portal with IP number for each employee
-              </li>
+              <li>ESI contribution: 0.75% employee + 3.25% employer</li>
+              <li>Provides medical, sickness, maternity, and disablement benefits</li>
+              <li>Managed via ESIC portal with IP number for each employee</li>
             </ul>
           </div>
         </div>
 
-        <div style={{ marginBottom: "3rem" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.65rem",
-              marginBottom: "1.5rem",
-            }}
-          >
-            <Shield size={22} color="#B8E04A" strokeWidth={2.5} />
-            <h3
-              style={{
-                margin: 0,
-                fontSize: "1.2rem",
-                color: "#123D2B",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              EPFO Services
-            </h3>
+        <div className="epfo-group">
+          <div className="epfo-group-head">
+            <Shield size={18} strokeWidth={1.75} className="epfo-head-icon" />
+            <h3>EPFO Services</h3>
           </div>
 
           <div className="grid-2">
             {epfoServices.map((service) => (
-              <div
-                key={service.name}
-                className="card"
-                style={{
-                  padding: "1.5rem",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.75rem",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <Shield
-                    size={16}
-                    color="#123D2B"
-                    strokeWidth={2}
-                    style={{ marginTop: "3px", flexShrink: 0 }}
-                  />
-                  <p
-                    style={{
-                      margin: 0,
-                      fontWeight: 700,
-                      color: "#123D2B",
-                      fontSize: "0.95rem",
-                      lineHeight: "1.4",
-                    }}
-                  >
-                    {service.name}
-                  </p>
-                </div>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.88rem",
-                    lineHeight: "1.7",
-                    color: "#374151",
-                  }}
-                >
-                  {service.description}
-                </p>
+              <div key={service.name} className="epfo-service-card">
+                <h4 className="epfo-service-title">{service.name}</h4>
+                <p className="epfo-service-desc">{service.description}</p>
                 <button
-                  className="btn btn-forest"
-                  style={{ alignSelf: "flex-start", marginTop: "auto" }}
+                  type="button"
+                  className="epfo-service-btn"
                   onClick={() => onOpenServiceForm(service.name)}
                 >
-                  Enquire for this service
+                  <span>Enquire for this service</span>
+                  <ArrowRight size={14} />
                 </button>
               </div>
             ))}
           </div>
         </div>
 
-        <div style={{ marginBottom: "3rem" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.65rem",
-              marginBottom: "1.5rem",
-            }}
-          >
-            <Heart size={22} color="#B8E04A" strokeWidth={2.5} />
-            <h3
-              style={{
-                margin: 0,
-                fontSize: "1.2rem",
-                color: "#123D2B",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
-              }}
-            >
-              ESIC Services
-            </h3>
+        <div className="epfo-group">
+          <div className="epfo-group-head">
+            <Heart size={18} strokeWidth={1.75} className="epfo-head-icon" />
+            <h3>ESIC Services</h3>
           </div>
 
           <div className="grid-2">
             {esicServices.map((service) => (
-              <div
-                key={service.name}
-                className="card"
-                style={{
-                  padding: "1.5rem",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.75rem",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <Heart
-                    size={16}
-                    color="#123D2B"
-                    strokeWidth={2}
-                    style={{ marginTop: "3px", flexShrink: 0 }}
-                  />
-                  <p
-                    style={{
-                      margin: 0,
-                      fontWeight: 700,
-                      color: "#123D2B",
-                      fontSize: "0.95rem",
-                      lineHeight: "1.4",
-                    }}
-                  >
-                    {service.name}
-                  </p>
-                </div>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.88rem",
-                    lineHeight: "1.7",
-                    color: "#374151",
-                  }}
-                >
-                  {service.description}
-                </p>
+              <div key={service.name} className="epfo-service-card">
+                <h4 className="epfo-service-title">{service.name}</h4>
+                <p className="epfo-service-desc">{service.description}</p>
                 <button
-                  className="btn btn-forest"
-                  style={{ alignSelf: "flex-start", marginTop: "auto" }}
+                  type="button"
+                  className="epfo-service-btn"
                   onClick={() => onOpenServiceForm(service.name)}
                 >
-                  Enquire for this service
+                  <span>Enquire for this service</span>
+                  <ArrowRight size={14} />
                 </button>
               </div>
             ))}
           </div>
         </div>
 
-        <div
-          style={{
-            background: "#10271D",
-            color: "#F5F8F3",
-            borderRadius: "0.75rem",
-            padding: "1.5rem 2rem",
-            fontSize: "0.88rem",
-            lineHeight: "1.75",
-            borderLeft: "4px solid #B8E04A",
-          }}
-        >
-          <strong style={{ color: "#B8E04A", display: "block", marginBottom: "0.4rem" }}>
-            Statutory Compliance Notice
-          </strong>
-          EPFO and ESIC registrations and filings are mandatory under the
-          Employees&apos; Provident Funds and Miscellaneous Provisions Act, 1952, and
-          the Employees&apos; State Insurance Act, 1948. Penalty and interest apply on
-          delays. We provide documentation, coordination, and support services.
+        <div className="callout-box callout-forest">
+          <div className="epfo-notice-title">Statutory Compliance Notice</div>
+          <p className="epfo-notice-text">
+            EPFO and ESIC registrations and filings are mandatory under the
+            Employees&apos; Provident Funds and Miscellaneous Provisions Act, 1952, and
+            the Employees&apos; State Insurance Act, 1948. Penalty and interest apply on
+            delays. We provide documentation, coordination, and support services.
+          </p>
         </div>
       </div>
     </section>

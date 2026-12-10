@@ -678,8 +678,8 @@ export default function ServiceFormModal({ isOpen, onClose, serviceName, onSucce
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #B8E04A;
-          background: #123D2B;
+          color: var(--color-forest-green, #123D2B);
+          background: var(--color-forest-tint, rgba(18,61,43,0.06));
           display: inline-block;
           padding: 3px 10px;
           border-radius: 4px;
@@ -687,40 +687,41 @@ export default function ServiceFormModal({ isOpen, onClose, serviceName, onSucce
         }
         .sfm-service-name {
           font-size: 17px;
-          font-weight: 700;
-          color: #10271D;
+          font-weight: 600;
+          color: var(--text-primary, #111614);
           margin: 0;
           line-height: 1.3;
         }
         .sfm-close-btn {
           flex-shrink: 0;
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
-          border: 1.5px solid #d1d5db;
+          width: 34px;
+          height: 34px;
+          border-radius: 6px;
+          border: 1px solid var(--border-light, #e5e8e6);
           background: #fff;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          color: #374151;
+          color: var(--text-muted, #68726c);
           transition: background 0.15s, border-color 0.15s, color 0.15s;
           margin-top: 2px;
         }
         .sfm-close-btn:hover {
-          background: #123D2B;
-          border-color: #123D2B;
-          color: #B8E04A;
+          background: var(--bg-subtle, #f8f9f8);
+          border-color: var(--border-strong, #cbd1cd);
+          color: var(--text-primary, #111614);
         }
         .sfm-form-title {
           font-size: 14px;
-          font-weight: 600;
-          color: #123D2B;
+          font-weight: 500;
+          color: var(--text-primary, #111614);
           margin: 0 0 20px;
           padding: 10px 14px;
-          background: rgba(18,61,43,0.07);
-          border-left: 3px solid #B8E04A;
-          border-radius: 0 6px 6px 0;
+          background: var(--bg-subtle, #f8f9f8);
+          border: 1px solid var(--border-light, #e5e8e6);
+          border-left: 3px solid var(--color-forest-green, #123D2B);
+          border-radius: 6px;
         }
         .sfm-section-divider {
           font-size: 11px;
@@ -754,18 +755,18 @@ export default function ServiceFormModal({ isOpen, onClose, serviceName, onSucce
           animation: sfm-fade-in 0.25s ease;
         }
         .sfm-success-icon {
-          color: #B8E04A;
+          color: var(--color-forest-green, #123D2B);
           margin-bottom: 16px;
         }
         .sfm-success h3 {
           font-size: 20px;
-          font-weight: 700;
-          color: #10271D;
+          font-weight: 600;
+          color: var(--text-primary, #111614);
           margin: 0 0 8px;
         }
         .sfm-success p {
           font-size: 14px;
-          color: #374151;
+          color: var(--text-secondary, #47504b);
           margin: 0 0 20px;
           line-height: 1.6;
         }
@@ -773,15 +774,16 @@ export default function ServiceFormModal({ isOpen, onClose, serviceName, onSucce
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          background: #123D2B;
-          color: #F5F8F3;
-          padding: 10px 20px;
-          border-radius: 8px;
+          background: var(--color-forest-tint, rgba(18,61,43,0.06));
+          border: 1px solid var(--color-forest-border, rgba(18,61,43,0.18));
+          color: var(--text-primary, #111614);
+          padding: 8px 16px;
+          border-radius: 6px;
           font-size: 14px;
           margin-bottom: 20px;
         }
         .sfm-ref-box strong {
-          color: #B8E04A;
+          color: var(--color-forest-green, #123D2B);
           font-size: 15px;
           letter-spacing: 0.04em;
         }

@@ -351,7 +351,7 @@ export default function IncomeTaxCalculator() {
                       <span className="result-row-label">
                         {state.regime === 'new' ? 'Standard Deduction' : 'Total Deductions'}
                       </span>
-                      <span className="result-row-value" style={{ color: '#A3C2B3' }}>
+                      <span className="result-row-value" style={{ color: 'var(--text-secondary)' }}>
                         − {formatINR(result.totalDeductions)}
                       </span>
                     </div>
@@ -384,7 +384,7 @@ export default function IncomeTaxCalculator() {
                     {result.rebateApplied && (
                       <div className="result-row">
                         <span className="result-row-label">Rebate u/s 87A</span>
-                        <span className="result-row-value" style={{ color: '#A3C2B3' }}>
+                        <span className="result-row-value" style={{ color: 'var(--color-forest-green)' }}>
                           − {formatINR(result.baseTax)}
                         </span>
                       </div>
@@ -408,7 +408,7 @@ export default function IncomeTaxCalculator() {
                     </div>
 
                     {result.rebateApplied && (
-                      <p style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: 'rgba(163,194,179,0.85)', lineHeight: 1.4 }}>
+                      <p style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
                         ✓ Rebate u/s 87A applied — your net taxable income ({formatINR(result.taxableIncome)}) is within
                         the rebate limit. No tax payable.
                       </p>

@@ -180,7 +180,7 @@ export default function GSTCalculator() {
                     </div>
 
                     {state.gstRate === 0 && (
-                      <p style={{ marginTop: '1rem', fontSize: '0.78rem', color: 'rgba(163,194,179,0.8)', textAlign: 'center' }}>
+                      <p style={{ marginTop: '1rem', fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center' }}>
                         GST @ 0% — no tax applicable on this transaction.
                       </p>
                     )}
